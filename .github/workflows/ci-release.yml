@@ -10,22 +10,30 @@ jobs:
   build-release:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      id-token: write
+
     container:
       image: node:24-alpine
       options: --user root -v ${{ github.workspace }}:/home/node/:rw
 
     steps:
       - uses: actions/checkout@v6
+
       - name: Install PNPM
-        run: npm install -g pnpm
+        run: npm install -g pnpm@11.7.0
+
       - name: Run install
         run: pnpm install
+
       - name: Run build
         run: pnpm run build
+
       - name: Update package version
         run: sh -c ".github/scripts/ci/update_dev_version.sh"
+
       - name: Publish
         run: sh -c ".github/scripts/ci/deploy_artifacts.sh"
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
