@@ -16,6 +16,7 @@ export default defineConfig({
     },
     rolldownOptions: {
       external: [
+        /^@mui\/material/,
         "@mui/utils",
         ...Object.keys(peerDependencies),
         "react/jsx-runtime",
