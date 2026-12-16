@@ -1,7 +1,8 @@
-#/bin/bash
+#!/bin/sh
 
-pnpm config set registry=https://registry.npmjs.org/
-pnpm config set //registry.npmjs.org/:_authToken $NPM_TOKEN
+set -eu
+
+pnpm config set registry https://registry.npmjs.org/
 
 echo "Reading branch $BRANCH_NAME"
 
